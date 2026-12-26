@@ -1,0 +1,685 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#93410F">
+<title>Journal Footprint Ledger — User Manual</title>
+<meta name="description" content="User manual for the Journal Footprint Ledger companion app — a Creed-to-Commerce™ product of The Balanced Middle Path Academy, LLC.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2393410F'/%3E%3Ccircle cx='20' cy='34' r='5' fill='%23fff'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%23fff'/%3E%3Ccircle cx='44' cy='22' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#93410F;--brown-d:#78310A;--cream:#F5ECE6;--bg:#FBF8F5;--ink:#1F2937;--muted:#6B7280;--line:#E5DDD6;--gold:#C8A24A;--green:#2F5D3A;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--ar:"Amiri","Traditional Arabic","Noto Naskh Arabic",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+a{color:var(--brown)}
+.ar{font-family:var(--ar);direction:rtl}
+header.bar{position:sticky;top:0;z-index:20;background:var(--brown);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px;box-shadow:0 2px 10px rgba(60,30,10,.15)}
+header.bar b{font-size:16px}
+header.bar small{opacity:.85;display:block;font-size:11px;line-height:1.2}
+header.bar .sp{flex:1}
+.btn{display:inline-block;background:#fff;color:var(--brown);border:0;border-radius:9px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--brown);color:#fff}
+.hero{background:var(--brown);color:#fff;text-align:center;padding:46px 20px 52px}
+.hero .box{max-width:720px;margin:0 auto}
+.hero .card{background:var(--brown-d);border-radius:14px;padding:14px;margin-bottom:22px}
+.hero .card .ar{font-size:42px;line-height:1.5;color:#FFE9D2}
+.hero .card p{margin:0;font-size:13px;color:#F5D9BE}
+.hero h1{font-size:clamp(32px,6vw,50px);line-height:1.1;margin:6px 0 8px}
+.hero .tag{font-style:italic;font-size:19px;margin:0 0 4px}
+.hero small{opacity:.9}
+.layout{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;padding:26px 18px 70px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:14px;padding-right:6px}
+nav.toc b{display:block;color:var(--brown);text-transform:uppercase;font-size:12px;letter-spacing:.8px;margin-bottom:6px}
+nav.toc a{display:block;text-decoration:none;color:var(--ink);padding:5px 10px;border-left:3px solid var(--line);margin:0}
+nav.toc a:hover,nav.toc a.on{border-left-color:var(--brown);background:var(--cream);color:var(--brown)}
+@media(max-width:860px){.layout{grid-template-columns:1fr}nav.toc{position:static;max-height:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}}
+section.ch{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px 14px;margin-bottom:20px;box-shadow:0 2px 10px rgba(60,30,10,.06)}
+section.ch h2{color:var(--brown);font-size:26px;margin:0 0 4px;display:flex;gap:12px;align-items:center}
+section.ch h2 .n{background:var(--brown);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;flex:none}
+section.ch .lead{color:#4B5563;font-style:italic;margin:0 0 14px;border-bottom:2px solid var(--brown);padding-bottom:10px}
+h3{color:var(--brown);font-size:18px;margin:22px 0 4px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 8px 42px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:28px;height:28px;border-radius:50%;background:var(--brown);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+ul{padding-left:22px}
+li{margin:3px 0}
+.note,.tip,.warn{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}
+.note{background:var(--cream);border-left:4px solid var(--brown)}
+.tip{background:#E9F2EC;border-left:4px solid var(--green)}
+.warn{background:#FFF3CD;border-left:4px solid #E0B84A}
+.note b:first-child,.tip b:first-child,.warn b:first-child{display:block;text-transform:uppercase;font-size:12px;letter-spacing:.7px;margin-bottom:2px}
+.note b:first-child{color:var(--brown)}.tip b:first-child{color:var(--green)}.warn b:first-child{color:#8a6500}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--cream);color:var(--brown);font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+kbd{background:#fff;border:1px solid #cbbfb5;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:13px;font-family:inherit}
+.ui{background:var(--cream);color:var(--brown);border-radius:6px;padding:1px 8px;font-weight:600;font-size:14px;white-space:nowrap}
+.creed{background:linear-gradient(135deg,var(--green),#244a2d);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:16px 20px;margin:16px 0}
+.creed small{color:var(--gold);letter-spacing:.8px;text-transform:uppercase;font-weight:700;font-size:12px}
+.creed p{margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--brown)}
+details div{padding:0 16px 12px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.map a{border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink);background:#fff}
+.map a b{color:var(--brown);display:block}
+.map a span{font-size:13px;color:var(--muted)}
+.map a:hover{border-color:var(--brown);background:var(--cream)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 18px 50px}
+footer .dots{display:flex;gap:8px;justify-content:center;color:var(--brown);margin-bottom:8px}
+footer .dots i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
+#q{border:0;border-radius:9px;padding:7px 12px;width:200px;font-size:14px}
+mark{background:#FFE08A}
+nav.toc a.subl{padding-left:26px;font-size:13px;color:var(--brown)}
+table.led th.r,table.led td.r{text-align:right}
+table.led tr.tot td{background:var(--cream);font-weight:700;color:var(--brown)}
+table.led.blank td{height:34px;border:1px solid var(--line)}
+table.led.blank th{border:1px solid var(--line)}
+@media(max-width:560px){#q{width:120px}header.bar small{display:none}}
+@media print{
+ @page{size:A4;margin:16mm 14mm 18mm}
+ body{background:#fff;font-size:11pt}
+ header.bar,nav.toc,.noprint{display:none!important}
+ .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:60px 20px;page-break-after:always;min-height:240mm}
+ .layout{display:block;padding:0}
+ section.ch{box-shadow:none;border:0;padding:0;margin:0 0 14px;page-break-before:auto}
+ section.ch h2{page-break-after:avoid}
+ .note,.tip,.warn,.creed,table,details,ol.steps li{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ details{border:1px solid #ccc} details>div{display:block}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div><b>Journal Footprint Ledger</b><small>User Manual • Creed-to-Commerce™</small></div>
+  <span class="sp"></span>
+  <input id="q" type="search" placeholder="Search the manual…" aria-label="Search the manual">
+  <a class="btn" href="index.html">Open the app</a>
+</header>
+
+<div class="hero">
+  <div class="box">
+    <div class="card"><div class="ar" lang="ar">بسم الله الرحمن الرحيم</div><p>Bismillah Ar-Rahman Ar-Rahim — In the name of Allah, the Most Gracious, the Most Merciful</p></div>
+    <h1>Journal Footprint Ledger<br>User Manual</h1>
+    <p class="tag">Track the daily steps. Own the whole journey.</p>
+    <p><small>For the companion app to the Journal Footprint Ledger PDF — an undated daily ledger for entrepreneurs and business owners</small></p>
+    <p style="margin-top:26px"><small>The Balanced Middle Path Academy, LLC • Creed-to-Commerce™<br>Developed by Zaid Adib Ansari</small></p>
+  </div>
+</div>
+
+<div class="layout">
+<nav class="toc" aria-label="Manual contents">
+  <b>Contents</b>
+  <a href="#start">1 · Quick start</a>
+  <a href="#map">2 · App map</a>
+  <a href="#cover">3 · Cover &amp; privacy lock</a>
+  <a href="#profile">4 · My Ledger &amp; your Creed</a>
+  <a href="#welcome">5 · Welcome &amp; contents</a>
+  <a href="#goals">6 · Top 5 Goals</a>
+  <a href="#vision">7 · Vision Board</a>
+  <a href="#prompts">8 · Prompt Library</a>
+  <a href="#entries">9 · Daily footprints</a>
+  <a href="#dashboard">10 · Dashboard &amp; insights</a>
+  <a href="#financial">11 · Financial section</a>
+  <a href="#fin-ledger" class="subl">↳ Financial input ledger</a>
+  <a href="#reports">12 · PDF reports</a>
+  <a href="#data">13 · Settings &amp; your data</a>
+  <a href="#closing">14 · Closing &amp; next ledger</a>
+  <a href="#ritual">15 · The daily ritual</a>
+  <a href="#trouble">16 · Troubleshooting</a>
+  <a href="#faq">17 · FAQ</a>
+  <a href="#owner">18 · For the publisher: deploying</a>
+  <a href="#glossary">19 · Glossary</a>
+</nav>
+
+<main>
+
+<section class="ch" id="start">
+  <h2><span class="n">1</span>Quick start</h2>
+  <p class="lead">Five minutes from opening the app to your first footprint.</p>
+  <ol class="steps">
+    <li>Open the app and tap <span class="ui">Tap to Begin →</span> on the cover.</li>
+    <li>Go to <span class="ui">My Ledger</span>. Enter your name, optional start date, your intention for the 90 days, and your <b>Creed</b>.</li>
+    <li>Open <span class="ui">Goals</span> and write your Top 5 goals, each with a reason strong enough to survive a bad month.</li>
+    <li>Open <span class="ui">Entries</span> (or tap <span class="ui">Begin Footprint 1 →</span> on Home). Fill in today's footprint. Everything saves automatically.</li>
+    <li>Come back tomorrow — or next week. The ledger is undated, so nothing expires.</li>
+  </ol>
+  <div class="tip"><b>Tip</b>Want to explore first? Go to <span class="ui">Settings → Load sample data</span>. When you're ready, tap <span class="ui">Remove sample data</span> and your own entries stay untouched.</div>
+  <div class="warn"><b>Important</b>Your entries live <i>only inside the browser on the device you use</i>. They are not uploaded anywhere. Export a backup regularly (see <a href="#data">chapter 13</a>).</div>
+</section>
+
+<section class="ch" id="map">
+  <h2><span class="n">2</span>App map</h2>
+  <p class="lead">Every section is one tap away on the tab bar across the top.</p>
+  <div class="map">
+    <a href="#dashboard"><b>Home</b><span>Dashboard, progress ring, mood chart, habit rates, contents</span></a>
+    <a href="#profile"><b>My Ledger</b><span>Name, start date, 90-day intention, Creed</span></a>
+    <a href="#welcome"><b>Welcome</b><span>How to use the ledger and the four daily-ritual rules</span></a>
+    <a href="#goals"><b>Goals</b><span>Top 5 goals and the reason behind each</span></a>
+    <a href="#vision"><b>Vision Board</b><span>One-line vision and six describe / paste / sketch cards</span></a>
+    <a href="#prompts"><b>Prompts</b><span>100 searchable prompts in five categories</span></a>
+    <a href="#entries"><b>Entries</b><span>Footprints 1–90, search and filter</span></a>
+    <a href="#financial"><b>Financial</b><span>Subscriptions, hours, AI-assisted hours, deliverables, leads, AppROI export</span></a>
+    <a href="#closing"><b>Closing</b><span>Your evidence, signature, start the next ledger</span></a>
+    <a href="#reports"><b>Reports</b><span>Branded PDF reports and CSV export</span></a>
+    <a href="#data"><b>Settings</b><span>Habits, backup, passcode, sample data, erase</span></a>
+  </div>
+  <p>The white <span class="ui">PDF Report</span> button in the top-right corner is a shortcut to Reports from anywhere. The small “Saved ✓” beside it confirms your last change was stored. Tap the app name at the top-left to return Home. A footer link opens <i>About &amp; copyright</i>.</p>
+</section>
+
+<section class="ch" id="cover">
+  <h2><span class="n">3</span>Cover &amp; privacy lock</h2>
+  <p class="lead">Every session opens with the Basmala — then, if you wish, a passcode.</p>
+  <p>The cover appears once each time you open the app in a fresh browser session. Tap <span class="ui">Tap to Begin →</span> to enter.</p>
+  <h3>Setting a passcode (optional)</h3>
+  <ol class="steps">
+    <li>Go to <span class="ui">Settings → Privacy lock</span>.</li>
+    <li>Type a passcode of at least 4 characters and tap <span class="ui">Set passcode</span>.</li>
+    <li>From then on, the lock screen appears after the cover. Enter the passcode and tap <span class="ui">Unlock</span> (or press <kbd>Enter</kbd>).</li>
+  </ol>
+  <p>To change it, type a new one and tap <span class="ui">Change passcode</span>. To remove it, tap <span class="ui">Remove passcode</span>.</p>
+  <div class="warn"><b>Forgot your passcode?</b>The lock screen has a red <span class="ui">Forgot passcode? Erase everything</span> button. It deletes all data on this device so the app can be used again. If you have a backup file, you can restore it afterwards. The passcode keeps casual visitors out; it is <b>not</b> encryption, so keep backup files private.</div>
+</section>
+
+<section class="ch" id="profile">
+  <h2><span class="n">4</span>My Ledger &amp; your Creed</h2>
+  <p class="lead">“This Ledger Belongs To” — the page that makes the ledger yours.</p>
+  <table>
+    <tr><th style="width:30%">Field</th><th>What to enter</th></tr>
+    <tr><td>Full name</td><td>Printed on your report cover; the Home screen greets you by first name.</td></tr>
+    <tr><td>Start date</td><td>Optional. The ledger is undated by design — this simply records when you began.</td></tr>
+    <tr><td>My intention for these 90 days</td><td>One or two sentences. Appears on the report cover.</td></tr>
+    <tr><td>My Creed</td><td>The one principle your business answers to.</td></tr>
+  </table>
+  <div class="creed"><small>Creed-to-Commerce™</small><p>Creed-to-Commerce™ is the organizing principle that every business activity flows from, and remains accountable to, a creed. Your Creed appears in green on the Home screen and on the cover of every PDF report, so each footprint is read against the standard you set.</p></div>
+  <div class="tip"><b>Example Creed</b>“I will only sell what I can stand behind before Allah and before my customer.” Keep it to a sentence you could say out loud.</div>
+  <p>Changes save as you type. You can edit any of these fields at any time.</p>
+</section>
+
+<section class="ch" id="welcome">
+  <h2><span class="n">5</span>Welcome &amp; contents</h2>
+  <p class="lead">The founder's guide, reproduced from the PDF.</p>
+  <p>The <span class="ui">Welcome</span> tab explains why the ledger exists, the seven things each entry records (gratitude, daily intention, affirmation, habit commitments, wins, lessons, and one thing for tomorrow), and the four quick-start rules of the Daily Ritual (see <a href="#ritual">chapter 15</a>). Its buttons take you straight to your next footprint or to the contents list.</p>
+  <p>The <b>Contents</b> list (at the bottom of Home, and at its own page) jumps directly to Welcome, Goals, Vision Board, Prompt Library, Daily Entries and the Closing Page.</p>
+</section>
+
+<section class="ch" id="goals">
+  <h2><span class="n">6</span>Top 5 Goals</h2>
+  <p class="lead">Write the goal, then the reason strong enough to survive a bad month.</p>
+  <ol class="steps">
+    <li>Open <span class="ui">Goals</span>.</li>
+    <li>For each numbered goal, fill in <b>Goal</b> and <b>Why this matters</b>.</li>
+    <li>When you reach a goal, tick <span class="ui">Achieved</span>. The goal is struck through and counted on Home and in reports.</li>
+  </ol>
+  <p>Edit or clear any goal at any time — simply change the text. Goals set here appear on the Home screen and on the report page “Top 5 goals for the next 90 footprints”.</p>
+</section>
+
+<section class="ch" id="vision">
+  <h2><span class="n">7</span>Vision Board</h2>
+  <p class="lead">Sketch, paste, or describe the business and life you're building.</p>
+  <p>Start with <b>My one-line vision</b>, then work through six cards: <i>The flagship offer</i>, <i>The team &amp; partners</i>, <i>The customer you serve</i>, <i>The workspace &amp; lifestyle</i>, <i>The impact &amp; legacy</i> and <i>The number that says ‘enough’</i>.</p>
+  <h3>Three ways to fill a card</h3>
+  <table>
+    <tr><th style="width:24%">Method</th><th>How</th></tr>
+    <tr><td>Describe</td><td>Type in the text box. Be specific — write the actual numbers for “enough”.</td></tr>
+    <tr><td>Paste or upload</td><td>Tap <span class="ui">📎 Add image</span> and choose a picture, or copy an image and paste it (<kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>V</kbd>) while the card's text box is selected.</td></tr>
+    <tr><td>Sketch</td><td>Tap <span class="ui">✏️ Sketch</span>. Draw with a finger, stylus or mouse, pick a colour and brush size, then <span class="ui">Save sketch to card</span>. <span class="ui">Clear</span> wipes the canvas.</td></tr>
+  </table>
+  <p>To replace a picture, tap <span class="ui">Remove</span> on it and add another. Images are automatically shrunk to keep your storage small, and both text and image print on the report's Goals &amp; Vision page.</p>
+</section>
+
+<section class="ch" id="prompts">
+  <h2><span class="n">8</span>Prompt Library</h2>
+  <p class="lead">100 original prompts — pick one on any day you want a sharper question.</p>
+  <p>The prompts are grouped into five categories of twenty: <b>Vision &amp; Strategy</b> (1–20), <b>Money &amp; Sales</b> (21–40), <b>Leadership &amp; Team</b> (41–60), <b>Resilience &amp; Mindset</b> (61–80) and <b>Customers &amp; Value</b> (81–100).</p>
+  <ul>
+    <li><b>Search</b> — type a word such as “pricing” or “burnout”; matching prompts are highlighted.</li>
+    <li><b>Use in Footprint N</b> — assigns that prompt to your next unlogged footprint, replacing its default.</li>
+    <li><b>Copy</b> — copies the prompt text to your clipboard.</li>
+  </ul>
+  <div class="note"><b>How prompts are assigned</b>Footprint 1 starts with prompt 1, Footprint 2 with prompt 2, and so on up to 90, exactly as in the PDF. Prompts 91–100 are the bonus questions you can swap in on any day.</div>
+</section>
+
+<section class="ch" id="entries">
+  <h2><span class="n">9</span>Daily footprints</h2>
+  <p class="lead">Ten to fifteen minutes. Seven things. Ninety times.</p>
+  <h3>Finding your footprint</h3>
+  <p>The <span class="ui">Entries</span> tab shows all 90 footprints as cards. Use the search box to look across everything you've written, or filter by <span class="ui">All</span>, <span class="ui">Logged</span> and <span class="ui">Empty</span>. Tap a card to open it. Inside an entry, use <span class="ui">← Previous</span> / <span class="ui">Next →</span>, or open <i>Jump to a footprint</i> at the bottom: logged days are tinted, the current day is solid brown.</p>
+  <h3>The sections, top to bottom</h3>
+  <table>
+    <tr><th style="width:24%">Section</th><th>How to use it</th></tr>
+    <tr><td>Date</td><td>Optional. Tap <span class="ui">Today</span> to stamp the current date, or choose any date. Leave it blank if you prefer a fully undated ledger.</td></tr>
+    <tr><td>Gratitude</td><td>Three assets already on the books. Write this first — it resets the operator's mind from scarcity to inventory.</td></tr>
+    <tr><td>Daily Intention</td><td>The <b>one</b> move that makes today count.</td></tr>
+    <tr><td>Affirmation of the day</td><td>A ready-made affirmation for each footprint. Tap the text to rewrite it in your own words; <span class="ui">Reset to original</span> brings back the default.</td></tr>
+    <tr><td>Mood &amp; Energy</td><td>Tap one circle from 1 (Drained) to 5 (Peak). Tap the same circle again to un-select. Feeds the Home mood chart.</td></tr>
+    <tr><td>Habit Tracker</td><td>Tick each habit completed today. Rename habits in Settings.</td></tr>
+    <tr><td>Today's Prompt</td><td>Read the question, then write freely in the box. Tap <span class="ui">Change prompt</span> to choose any of the 100 library prompts instead (<span class="ui">Restore this day's original prompt</span> undoes the swap).</td></tr>
+    <tr><td>Wins of the Day</td><td>Three things that moved forward — any size counts.</td></tr>
+    <tr><td>Financial Footprint</td><td>Four number boxes: hours worked, AI-assisted hours, deliverables and leads for the day. They feed the <a href="#financial">Financial section</a> (chapter 11).</td></tr>
+    <tr><td>Lesson Tuition</td><td>What today cost you and what it taught you. Log it the same day you pay for it.</td></tr>
+    <tr><td>One Thing Worth Doing Tomorrow</td><td>Leave your future self a first move.</td></tr>
+  </table>
+  <h3>Entry tools</h3>
+  <ul>
+    <li><span class="ui">🖨 PDF of this entry</span> — previews a one-page PDF of the current footprint (see <a href="#reports">chapter 12</a>).</li>
+    <li><span class="ui">Clear this entry</span> — empties the footprint after you confirm. Use it to start a day over.</li>
+  </ul>
+  <div class="note"><b>Editing is always on</b>There is no lock, “submit” button or edit mode. Every field in every footprint stays editable forever, so you can go back and correct, extend or reflect on an earlier day.</div>
+  <p>A footprint counts as <b>logged</b> as soon as any field in it has content (including a date, mood or ticked habit).</p>
+</section>
+
+<section class="ch" id="dashboard">
+  <h2><span class="n">10</span>Dashboard &amp; insights</h2>
+  <p class="lead">Turn ninety entries into evidence.</p>
+  <p>The <span class="ui">Home</span> tab summarises your progress:</p>
+  <table>
+    <tr><th style="width:28%">Panel</th><th>What it tells you</th></tr>
+    <tr><td>Continue button</td><td>Jumps to the first footprint you haven't started.</td></tr>
+    <tr><td>Creed banner</td><td>Your Creed-to-Commerce™ creed. If empty, a prompt invites you to write one.</td></tr>
+    <tr><td>Progress ring</td><td>Footprints logged out of 90, plus your <b>current run</b> (consecutive logged footprints ending at your latest) and <b>best run</b>.</td></tr>
+    <tr><td>Totals</td><td>Blessings counted, wins recorded, lessons collected, average mood out of 5.</td></tr>
+    <tr><td>Mood &amp; energy chart</td><td>One bar per footprint, 1 to 90. Hover a bar for the day and level.</td></tr>
+    <tr><td>Habit rates</td><td>The share of logged days on which you completed each habit.</td></tr>
+    <tr><td>Latest lessons</td><td>Your three most recent Lesson Tuition entries.</td></tr>
+    <tr><td>Top 5 goals</td><td>Your goals and how many are achieved.</td></tr>
+  </table>
+  <p>Review this page weekly. Rising habit rates with flat mood, or the reverse, are exactly the patterns this ledger exists to expose.</p>
+</section>
+
+<section class="ch" id="financial">
+  <h2><span class="n">11</span>Financial section</h2>
+  <p class="lead">What your tools cost, where your hours go, and what they produce.</p>
+  <p>Jump to the <a href="#fin-ledger"><b>Financial Input Ledger</b></a> — the two tables you complete, with worked examples and printable blanks.</p>
+  <p>The <span class="ui">Financial</span> tab turns your daily footprints into a simple return-on-investment picture. You record what you pay for, how long you work, how much of that time an AI tool genuinely helped, and what came out the other end.</p>
+  <div class="creed"><small>Creed-to-Commerce™</small><p>A creed is proven in commerce. This section lets you check, with your own numbers, whether the tools you pay for are serving the work you set out to do.</p></div>
+
+  <h3>See a result in five minutes</h3>
+  <ol class="steps">
+    <li>Open <span class="ui">Financial</span> and tap <span class="ui">Load 90-day sample dataset</span>.</li>
+    <li>At the top, <b>Your results</b> fills at once: a plain-English summary, ten key figures, an early-versus-recent comparison and two weekly charts.</li>
+    <li>Scroll down to see the five sample subscriptions and all 90 footprint rows, then tap <span class="ui">⬇ Export AppROI CSV</span> to see the file your AppROI Tracker will read.</li>
+    <li>When you're ready for your own numbers, tap <span class="ui">remove the sample</span> in the yellow bar. Anything you edited stays; untouched sample rows go.</li>
+  </ol>
+  <div class="warn"><b>The sample is illustrative</b>The sample data is invented to show how the section works. It is not a benchmark, and it is flagged <code>is_sample = 1</code> in the export so it can never be mistaken for real results.</div>
+
+  <h3>Fields you enter</h3>
+  <table>
+    <tr><th style="width:28%">Field</th><th>What to enter</th></tr>
+    <tr><td>Subscription name</td><td>Each tool you pay for, for example your AI assistant, design tool or email platform.</td></tr>
+    <tr><td>Subscription cost + billing</td><td>The price and how it is billed — Monthly, Quarterly, Annual or Weekly. The app converts every plan to a per-month figure.</td></tr>
+    <tr><td>Hours worked</td><td>Total working hours for the footprint. Quarter hours are fine (6.75).</td></tr>
+    <tr><td>AI-assisted hours</td><td>The part of those hours in which an AI tool did meaningful work with you. It should not exceed hours worked; rows where it does are highlighted red.</td></tr>
+    <tr><td>Deliverables</td><td>Finished outputs for the day — a report, a post, a client file, a product page. Whole numbers.</td></tr>
+    <tr><td>Leads</td><td>New prospects or enquiries that day. Whole numbers.</td></tr>
+    <tr><td>Currency</td><td>A symbol or code such as $ or USD. Used on screen and in the export.</td></tr>
+    <tr><td>Financial start date</td><td>Optional. Footprint 1 is treated as this date so that exports carry real dates (see below).</td></tr>
+  </table>
+  <p>You can enter the daily numbers in either place: the 90-row table on the Financial tab, or the <b>Financial Footprint</b> box inside each daily entry. They are the same data.</p>
+
+  <div id="fin-ledger"></div>
+  <h3>The Financial Input Ledger</h3>
+  <p>The <b>Financial Input Ledger</b> is the set of two tables you complete in the Financial section: <b>Ledger A — Subscriptions</b> (what you pay for) and <b>Ledger B — Daily financial footprint</b> (what each day cost in hours and produced). Everything the Financial section calculates and exports comes from these two ledgers, so it pays to keep them accurate.</p>
+
+  <h3 style="font-size:16px">Ledger A — Subscriptions</h3>
+  <p>One row for each paid tool. Tap <span class="ui">＋ Add subscription</span> to add a row and <span class="ui">✕</span> to remove one. The <i>Per month</i> column is calculated for you.</p>
+  <table class="led">
+    <tr><th style="width:42px">#</th><th>Subscription name</th><th class="r">Cost</th><th>Billing cycle</th><th class="r">Per month (automatic)</th></tr>
+    <tr><td>1</td><td>AI assistant (chat)</td><td class="r">20.00</td><td>Monthly</td><td class="r">20.00</td></tr>
+    <tr><td>2</td><td>AI coding / agent tool</td><td class="r">25.00</td><td>Monthly</td><td class="r">25.00</td></tr>
+    <tr><td>3</td><td>Design &amp; graphics tool</td><td class="r">12.99</td><td>Monthly</td><td class="r">12.99</td></tr>
+    <tr><td>4</td><td>Email marketing platform</td><td class="r">29.00</td><td>Monthly</td><td class="r">29.00</td></tr>
+    <tr><td>5</td><td>Website hosting</td><td class="r">240.00</td><td>Annual</td><td class="r">20.00</td></tr>
+    <tr class="tot"><td colspan="4">Total per month</td><td class="r">106.99</td></tr>
+  </table>
+  <p class="small muted">Worked example from the built-in sample dataset (invented figures, in $). The annual plan converts as 240 ÷ 12 = 20.00 per month.</p>
+  <table>
+    <tr><th style="width:30%">Billing cycle</th><th>Converted to per month as</th></tr>
+    <tr><td>Monthly</td><td>cost × 1</td></tr>
+    <tr><td>Quarterly</td><td>cost ÷ 3</td></tr>
+    <tr><td>Annual</td><td>cost ÷ 12</td></tr>
+    <tr><td>Weekly</td><td>cost × 52 ÷ 12</td></tr>
+  </table>
+  <ul>
+    <li>Enter the price you are actually charged, in the currency shown in the Currency box.</li>
+    <li>Choose the billing cycle printed on your invoice, not the one you wish you had.</li>
+    <li>Free tools do not need a row. If you share a plan, enter only your share.</li>
+    <li>If you cancel or add a tool part-way through, update the list. Costs are worked out from the <b>current</b> list across all tracked footprints, so a change re-prices the whole period.</li>
+    <li>Sample rows carry a yellow <i>sample</i> tag until you edit them.</li>
+  </ul>
+
+  <h3 style="font-size:16px">Ledger B — Daily financial footprint</h3>
+  <p>One row per footprint (1 to 90), with four boxes. Fill it in at the end of the day, in the 90-row table on the Financial tab or in the <b>Financial Footprint</b> box of that day's entry — both write to the same place.</p>
+  <table class="led">
+    <tr><th style="width:90px">Footprint</th><th class="r">Hours worked</th><th class="r">AI-assisted hours</th><th class="r">Deliverables</th><th class="r">Leads</th></tr>
+    <tr><td>1</td><td class="r">7</td><td class="r">1</td><td class="r">1</td><td class="r">1</td></tr>
+    <tr><td>2</td><td class="r">8</td><td class="r">1</td><td class="r">1</td><td class="r">0</td></tr>
+    <tr><td>3</td><td class="r">6.75</td><td class="r">1.25</td><td class="r">2</td><td class="r">0</td></tr>
+    <tr><td>4</td><td class="r">6.25</td><td class="r">1</td><td class="r">2</td><td class="r">0</td></tr>
+    <tr><td>5</td><td class="r">7.5</td><td class="r">1.25</td><td class="r">1</td><td class="r">1</td></tr>
+    <tr><td>6</td><td class="r">5.5</td><td class="r">0.5</td><td class="r">1</td><td class="r">1</td></tr>
+    <tr><td>7</td><td class="r">1.25</td><td class="r">0.25</td><td class="r">0</td><td class="r">0</td></tr>
+    <tr class="tot"><td>Week 1</td><td class="r">42.25</td><td class="r">6.25</td><td class="r">8</td><td class="r">3</td></tr>
+  </table>
+  <p class="small muted">The first seven rows of the sample dataset. Footprint 7 is a light day. Week totals are shown by the charts, in blocks of seven footprints.</p>
+  <table>
+    <tr><th style="width:26%">Box</th><th>Rule</th></tr>
+    <tr><td>Hours worked</td><td>Total hours you worked on the business that day. Use quarter hours (0.25, 0.5, 0.75). Zero or blank means no hours.</td></tr>
+    <tr><td>AI-assisted hours</td><td>The part of those hours in which an AI tool did meaningful work with you. It cannot be more than Hours worked — if it is, the row turns red and a warning appears in your results.</td></tr>
+    <tr><td>Deliverables</td><td>Whole number of finished outputs completed that day.</td></tr>
+    <tr><td>Leads</td><td>Whole number of new prospects or enquiries received that day.</td></tr>
+  </table>
+  <ul>
+    <li>A footprint becomes <b>tracked</b> as soon as any of its four boxes is above zero. Untracked footprints are ignored, so leaving a day empty never drags your averages down.</li>
+    <li>Negative numbers are not accepted; the box clears itself.</li>
+    <li>Rest days are data too. Enter the hours you really worked, even if only 1.25, and 0 for deliverables and leads.</li>
+    <li>Editing any sample row turns it into your own row.</li>
+  </ul>
+
+  <h3 style="font-size:16px">Decide your definitions once</h3>
+  <p>The ledger only compares like with like if you count the same way every day. Before footprint 1, write your own answers below and keep them on your desk.</p>
+  <table class="led">
+    <tr><th style="width:24%">Term</th><th>Suggested meaning</th><th>Your definition</th></tr>
+    <tr><td>Hours worked</td><td>Time spent on revenue-related or business-building work; excludes meals, prayer and breaks.</td><td style="height:44px"></td></tr>
+    <tr><td>AI-assisted hours</td><td>Hours when an AI tool drafted, analysed, coded or researched alongside you — not merely open in a tab.</td><td style="height:44px"></td></tr>
+    <tr><td>Deliverable</td><td>A finished output someone else can use or see: a client file, published post, proposal, product page, lesson.</td><td style="height:44px"></td></tr>
+    <tr><td>Lead</td><td>A named person or business that asked, enquired or opted in. Likes and views are not leads.</td><td style="height:44px"></td></tr>
+  </table>
+
+  <h3 style="font-size:16px">Printable blank ledgers</h3>
+  <p>Use these on paper first if you prefer, then transcribe into the app at the end of the day.</p>
+  <table class="led blank">
+    <tr><th style="width:42px">#</th><th>Subscription name</th><th style="width:15%">Cost</th><th style="width:18%">Billing cycle</th><th style="width:18%">Per month</th></tr>
+    <tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>4</td><td></td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="tot"><td colspan="4">Total per month</td><td></td></tr>
+  </table>
+  <table class="led blank">
+    <tr><th style="width:110px">Footprint</th><th>Hours worked</th><th>AI-assisted hours</th><th>Deliverables</th><th>Leads</th></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="tot"><td>Week total</td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h3 style="font-size:16px">Where each ledger field goes in the AppROI CSV</h3>
+  <table>
+    <tr><th style="width:34%">Ledger field</th><th style="width:26%">CSV column</th><th>Appears on</th></tr>
+    <tr><td>Subscription name</td><td><code>item_name</code></td><td><code>subscription</code> rows</td></tr>
+    <tr><td>Cost</td><td><code>cost</code></td><td><code>subscription</code> rows</td></tr>
+    <tr><td>Billing cycle</td><td><code>billing_cycle</code></td><td><code>subscription</code> rows</td></tr>
+    <tr><td>Per month (automatic)</td><td><code>monthly_cost</code></td><td><code>subscription</code> rows</td></tr>
+    <tr><td>Footprint number</td><td><code>footprint</code> and <code>date</code></td><td><code>daily</code> rows</td></tr>
+    <tr><td>Hours worked</td><td><code>hours_worked</code></td><td><code>daily</code> rows</td></tr>
+    <tr><td>AI-assisted hours</td><td><code>ai_assisted_hours</code></td><td><code>daily</code> rows</td></tr>
+    <tr><td>Deliverables</td><td><code>deliverables</code></td><td><code>daily</code> rows</td></tr>
+    <tr><td>Leads</td><td><code>leads</code></td><td><code>daily</code> rows</td></tr>
+    <tr><td>Currency box</td><td><code>currency</code></td><td>every row</td></tr>
+  </table>
+
+  <h3 style="font-size:16px">Weekly input routine</h3>
+  <ol class="steps">
+    <li><b>Each evening:</b> enter the day's four numbers in the Financial Footprint box, alongside your lesson and tomorrow's move.</li>
+    <li><b>Each seventh footprint:</b> open Financial. Fix any red rows, then read the headline sentence and the weekly charts.</li>
+    <li><b>Each month:</b> check Ledger A against your invoices and statements; add new tools and remove cancelled ones.</li>
+    <li><b>Then:</b> tap <span class="ui">⬇ Export AppROI CSV</span> and import it into your AppROI Tracker. Keep a backup from Settings.</li>
+  </ol>
+
+  <h3>Reading your results</h3>
+  <table>
+    <tr><th style="width:30%">Figure</th><th>How it is worked out</th></tr>
+    <tr><td>Subscriptions / month</td><td>All subscriptions converted to a monthly cost and added together.</td></tr>
+    <tr><td>Cost for N footprints</td><td>Monthly subscriptions × tracked footprints ÷ 30. Each footprint counts as one day.</td></tr>
+    <tr><td>Hours worked / AI-assisted hours</td><td>Totals, with AI-assisted hours also shown as a percentage of hours worked.</td></tr>
+    <tr><td>Cost per deliverable / per lead</td><td>Period subscription cost divided by deliverables, or by leads.</td></tr>
+    <tr><td>Deliverables / leads per hour</td><td>Output divided by total hours worked.</td></tr>
+    <tr><td>Early vs recent</td><td>Compares your first third of tracked footprints with your latest third (shown once you have at least nine tracked days): AI-assisted share, deliverables per hour and leads per hour.</td></tr>
+    <tr><td>Weekly charts</td><td>Weeks are blocks of seven footprints. The first chart splits hours into AI-assisted and not; the second shows deliverables and leads. Hover a bar for exact values.</td></tr>
+  </table>
+  <div class="note"><b>Count only what you can defend</b>The figures are only as good as the daily numbers behind them. Log hours honestly at the end of the day, and decide once what counts as a deliverable and what counts as a lead — then stay consistent.</div>
+
+  <h3>Exporting for AppROI Tracker v1.0</h3>
+  <ol class="steps">
+    <li>In <span class="ui">Export for AppROI Tracker v1.0</span>, leave <i>Fill missing dates from the start date</i> ticked (recommended).</li>
+    <li>Tap <span class="ui">⬇ Export AppROI CSV</span>. The file <code>AppROI-import_JFL_YYYY-MM-DD.csv</code> downloads.</li>
+    <li>Import it into your AppROI Tracker.</li>
+  </ol>
+  <p>The file is one CSV with fifteen columns in a fixed order. Each subscription becomes a <code>subscription</code> row and each tracked footprint becomes a <code>daily</code> row.</p>
+  <table>
+    <tr><th style="width:30%">Column</th><th>Contents</th></tr>
+    <tr><td><code>source</code>, <code>schema_version</code></td><td>“Journal Footprint Ledger” and “1.0” on every row.</td></tr>
+    <tr><td><code>record_type</code></td><td><code>subscription</code> or <code>daily</code>.</td></tr>
+    <tr><td><code>footprint</code>, <code>date</code></td><td>Daily rows only. The date is the entry's own date if you set one; otherwise start date + footprint number − 1; otherwise blank.</td></tr>
+    <tr><td><code>item_name</code>, <code>billing_cycle</code>, <code>cost</code>, <code>monthly_cost</code></td><td>Subscription rows only: name, cycle, price as entered, and the monthly equivalent.</td></tr>
+    <tr><td><code>currency</code></td><td>As typed in the Currency box.</td></tr>
+    <tr><td><code>hours_worked</code>, <code>ai_assisted_hours</code>, <code>deliverables</code>, <code>leads</code></td><td>Daily rows only.</td></tr>
+    <tr><td><code>is_sample</code></td><td>1 for sample rows, 0 for your own.</td></tr>
+  </table>
+  <p>The file is plain UTF-8, comma-separated, with dot decimals, ISO dates (YYYY-MM-DD) and unquoted numbers. Text that begins with =, +, − or @ gets a leading apostrophe so spreadsheets never treat a subscription name as a formula.</p>
+  <h3>Matching your tracker's column names</h3>
+  <p>Open <i>Column names</i> under the export button and rename any heading — for example change <code>hours_worked</code> to whatever your AppROI Tracker expects. Column order stays fixed. <span class="ui">Reset to default column names</span> restores the originals. Your names are saved with your ledger and included in backups.</p>
+  <div class="tip"><b>Weekly habit</b>After each weekly review, export the CSV and import it into AppROI Tracker. Your Journal Footprint Ledger stays the place you record; the tracker becomes the place you analyse.</div>
+
+  <h3>Financial summary in PDF reports</h3>
+  <p>In <a href="#reports">Reports</a>, tick <i>Financial summary</i> or tap the <span class="ui">Financial summary only</span> preset. The page contains your results, trend, charts and a subscriptions table, and notes when sample data is included.</p>
+</section>
+
+<section class="ch" id="reports">
+  <h2><span class="n">12</span>PDF reports</h2>
+  <p class="lead">Branded, printable proof of your footprints.</p>
+  <h3>Creating a report</h3>
+  <ol class="steps">
+    <li>Tap <span class="ui">PDF Report</span> (top-right) or open the <span class="ui">Reports</span> tab.</li>
+    <li>Optional: tap a preset — <b>Full ledger</b>, <b>Latest 7 entries (weekly review)</b>, <b>Goals &amp; Vision only</b>, <b>Financial summary only</b>, or <b>Insights &amp; lessons only</b>.</li>
+    <li>Adjust the checkboxes and the <b>Footprints from … to …</b> range. Tick <i>Include empty entries</i> to print blank pages you can write on by hand.</li>
+    <li>Tap <span class="ui">Preview &amp; create PDF</span>. The report opens full-screen.</li>
+    <li>Review it, then tap <span class="ui">🖨 Save as PDF / Print</span>.</li>
+    <li>In the print dialog, set the destination to <b>Save as PDF</b> (or choose a printer), paper size A4 or Letter, and switch <b>Background graphics</b> on so the brown cover prints.</li>
+    <li>Tap <span class="ui">Close</span> (or press <kbd>Esc</kbd>) to return to the app.</li>
+  </ol>
+  <h3>What a report can contain</h3>
+  <table>
+    <tr><th style="width:30%">Section</th><th>Contents</th></tr>
+    <tr><td>Cover &amp; profile</td><td>Basmala, title, your name, start date, 90-day intention, your Creed, generation date and progress.</td></tr>
+    <tr><td>Goals &amp; Vision Board</td><td>The goals table with reasons and status, your one-line vision and all six cards with any images.</td></tr>
+    <tr><td>Insights summary</td><td>Totals, runs, average mood, goals achieved, habit-rate bars and the mood chart.</td></tr>
+    <tr><td>Financial summary</td><td>Hours, AI-assisted share, deliverables, leads, cost per outcome, trend, weekly charts and a subscriptions table.</td></tr>
+    <tr><td>Wins &amp; lessons ledger</td><td>A table of every win and lesson tuition, in footprint order.</td></tr>
+    <tr><td>Daily entries</td><td>One page per footprint with every section, plus a branded footer.</td></tr>
+  </table>
+  <h3>Other exports</h3>
+  <ul>
+    <li><span class="ui">🖨 PDF of this entry</span> inside any footprint produces a one-page PDF of that day.</li>
+    <li><span class="ui">Export entries as CSV</span> (Reports or Settings) downloads every logged footprint as a spreadsheet file that opens in Excel, Numbers or Google Sheets — ideal for your own analysis.</li>
+  </ul>
+  <div class="tip"><b>Weekly rhythm</b>Every seventh footprint, tap the <i>Latest 7 entries</i> preset and save the PDF. Ninety days later you will hold a dozen dated reviews plus the full ledger.</div>
+  <div class="note"><b>Why print dialog?</b>Reports are produced by your browser's own “Save as PDF” so that Arabic script and your own text render perfectly on any device. On iPhone/iPad use the Share button → <i>Print</i>, then pinch-out on the preview to get a PDF.</div>
+</section>
+
+<section class="ch" id="data">
+  <h2><span class="n">13</span>Settings &amp; your data</h2>
+  <p class="lead">Your ledger, your control.</p>
+  <h3>Habit tracker labels</h3>
+  <p>Rename the four daily habits (defaults: <i>Deep work</i>, <i>No social before 9am</i>, <i>Moved / exercised</i>, <i>Revenue action taken</i>). The new names apply to every footprint, the dashboard and reports. Ticks you already made stay in place.</p>
+  <h3>Backup &amp; restore</h3>
+  <ul>
+    <li><span class="ui">⬇ Export backup (JSON)</span> — downloads a complete copy of your ledger (entries, goals, vision board with images, financial data, settings). Settings shows the date of your last backup.</li>
+    <li><span class="ui">⬆ Import backup</span> — choose a backup file to restore. <b>This replaces everything currently in the app</b>, so you are asked to confirm.</li>
+  </ul>
+  <div class="tip"><b>Backup habit</b>Export a backup after every weekly review, and always before clearing browser data, changing browsers or devices.</div>
+  <h3>Moving to another device</h3>
+  <ol class="steps">
+    <li>On the old device: <span class="ui">Settings → Export backup</span>.</li>
+    <li>Send the file to yourself (email, cloud drive, AirDrop).</li>
+    <li>On the new device: open the app, then <span class="ui">Settings → Import backup</span>.</li>
+  </ol>
+  <h3>Sample data</h3>
+  <p><span class="ui">Load sample data</span> adds three example footprints, five goals, a vision board, a profile and the 90-day Financial sample — but only into areas that are still empty. Items are labelled “sample”. As soon as you edit a sample item it becomes yours. <span class="ui">Remove sample data</span> deletes only the untouched sample items.</p>
+  <h3>Erase everything</h3>
+  <p><span class="ui">Erase everything…</span> permanently deletes all entries, goals, vision images, settings and the passcode from this device, after two confirmations. It cannot be undone.</p>
+  <h3>Where is my data stored?</h3>
+  <p>In your browser's local storage on <b>this</b> device and <b>this</b> browser. It is never sent to a server and is not visible to the publisher. Because of that:</p>
+  <ul>
+    <li>Using Chrome at home and Safari at work gives you two separate ledgers.</li>
+    <li>Clearing site data or “cookies and site data” in your browser deletes the ledger.</li>
+    <li>Private/incognito windows forget everything when closed. Don't use them for your ledger.</li>
+  </ul>
+</section>
+
+<section class="ch" id="closing">
+  <h2><span class="n">14</span>Closing &amp; starting your next ledger</h2>
+  <p class="lead">Ninety Footprints. One Path.</p>
+  <p>The <span class="ui">Closing</span> tab shows the closing message from the PDF together with <i>your</i> real totals — footprints, blessings, wins and lessons — and a line to sign your name.</p>
+  <ul>
+    <li><span class="ui">Create my PDF report</span> takes you to Reports to produce your full ledger.</li>
+    <li><span class="ui">Start my next ledger</span> first downloads a backup of the finished ledger, then clears it for a fresh 90 footprints. Your name, Creed, habit labels, subscriptions and passcode are kept.</li>
+  </ul>
+  <div class="warn"><b>Before you start over</b>Save your full-ledger PDF <i>and</i> keep the backup file that downloads. Together they are the permanent record of this quarter.</div>
+</section>
+
+<section class="ch" id="ritual">
+  <h2><span class="n">15</span>The daily ritual</h2>
+  <p class="lead">Four quick-start rules that make the habit stick.</p>
+  <ol class="steps">
+    <li><b>Anchor it</b> to something you already do — the first coffee, the commute close, the end of the sales day.</li>
+    <li><b>Write gratitude first.</b> It resets the operator's mind from scarcity to inventory.</li>
+    <li><b>Name ONE intention.</b> If everything is a priority, you've written a wish list, not a ledger.</li>
+    <li><b>Log the lesson the same day</b> you pay for it. Tuition unrecorded is tuition wasted.</li>
+  </ol>
+  <div class="creed"><small>Creed-to-Commerce™ check</small><p>Before you close today's footprint, read your Creed once. Did today's intention and wins flow from it? If not, tomorrow's “one thing” is where you realign.</p></div>
+  <p>Miss a day or a week? Simply open the next empty footprint. Nothing expires.</p>
+</section>
+
+<section class="ch" id="trouble">
+  <h2><span class="n">16</span>Troubleshooting</h2>
+  <p class="lead">Quick fixes for the most common questions.</p>
+  <details><summary>My entries disappeared</summary><div>They are stored in this browser only. Check that you are on the same browser, device and web address as before, and not in a private window. If site data was cleared, restore from your latest backup under <i>Settings → Import backup</i>.</div></details>
+  <details><summary>The header says “Not saved!” or a storage warning appears</summary><div>The browser has blocked or filled its storage. Export a backup straight away, then try a normal (non-private) window, free some space, or remove large Vision Board images.</div></details>
+  <details><summary>The PDF has no brown cover or colours</summary><div>In the print dialog, turn on <b>Background graphics</b> (Chrome/Edge) or <b>Print backgrounds</b> (Firefox/Safari).</div></details>
+  <details><summary>Nothing happens when I tap “Save as PDF / Print”</summary><div>Your browser may be blocking the print dialog inside an in-app browser (Instagram, TikTok, email apps). Open the app in Safari, Chrome or Edge directly and try again.</div></details>
+  <details><summary>The Arabic text looks different or plain</summary><div>The app uses the Amiri font when you are online and falls back to your device's Arabic font offline. Both display correctly; only the style differs.</div></details>
+  <details><summary>I can't paste an image into a Vision Board card</summary><div>Click inside that card's text box first, then paste. If your browser blocks clipboard images, use <span class="ui">📎 Add image</span> instead.</div></details>
+  <details><summary>AppROI Tracker does not accept my CSV</summary><div>Open <i>Financial → Export → Column names</i> and rename the headings to match what your tracker expects. Check that the start date is set if your tracker requires dates, and that you are exporting the CSV from the Financial section (not the entries CSV).</div></details>
+  <details><summary>Import says “not a valid ledger backup”</summary><div>Only the <code>.json</code> files created by <i>Export backup (JSON)</i> can be imported — not CSV files or PDFs.</div></details>
+  <details><summary>I forgot my passcode</summary><div>See <a href="#cover">chapter 3</a>. The only way back in is to erase the device's data and restore from a backup file.</div></details>
+  <details><summary>The page looks stale after an update</summary><div>Refresh the page (<kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>). Your data is unaffected.</div></details>
+</section>
+
+<section class="ch" id="faq">
+  <h2><span class="n">17</span>Frequently asked questions</h2>
+  <p class="lead">Short answers.</p>
+  <details><summary>Do I need an internet connection?</summary><div>The app only needs to load once; entries are saved on your device. The decorative Arabic font loads from the web when online, otherwise a system font is used.</div></details>
+  <details><summary>Can I use it on my phone and my laptop?</summary><div>Yes, but each device keeps its own ledger. Use Export / Import backup to move your data between them. The layout adapts to phone, tablet and desktop screens.</div></details>
+  <details><summary>Why is the ledger undated?</summary><div>So that it never expires. A date field is available in each footprint if you want it, but it is optional.</div></details>
+  <details><summary>Can I go beyond 90 footprints?</summary><div>One ledger holds 90 footprints — roughly one business quarter. When you finish, use <i>Start my next ledger</i> to begin another, keeping your backup of the first.</div></details>
+  <details><summary>Does anyone else see my entries?</summary><div>No. Nothing is uploaded. Anyone with access to your unlocked device and browser could see them, so use the privacy lock on shared devices.</div></details>
+  <details><summary>Can I print blank pages to write by hand?</summary><div>Yes. In Reports, tick <i>Daily entries</i> and <i>Include empty entries</i>, choose a range, and print. Fields that are empty appear as dashes or lines for handwriting.</div></details>
+  <details><summary>Does the Financial section replace my accounts?</summary><div>No. It is a personal measure of tool cost against output, not bookkeeping or tax records.</div></details>
+  <details><summary>Is the sample data real?</summary><div>No. It is invented for demonstration and marked as sample in the app and in the CSV.</div></details>
+  <details><summary>Is this financial, legal or mental-health advice?</summary><div>No. It is a personal reflection tool for the purchaser and not a substitute for professional financial, legal or mental-health advice.</div></details>
+</section>
+
+<section class="ch" id="owner">
+  <h2><span class="n">18</span>For the publisher: deploying with GitHub &amp; Vercel</h2>
+  <p class="lead">Zero build step. Four files, one repository.</p>
+  <ol class="steps">
+    <li>Create a new GitHub repository (for example <code>journal-footprint-ledger</code>).</li>
+    <li>Upload <code>index.html</code>, <code>manual.html</code>, <code>vercel.json</code>, <code>README.md</code> and <code>.gitignore</code> to the repository root and commit.</li>
+    <li>In Vercel choose <b>Add New → Project</b> and import the repository.</li>
+    <li>Set <b>Framework Preset</b> to <i>Other</i>. Leave Build Command and Output Directory blank. Click <b>Deploy</b>.</li>
+    <li>Your app is live at the Vercel address; the manual is at <code>/manual</code> (clean URLs are enabled). Add a custom domain under <i>Project → Settings → Domains</i> if you wish.</li>
+  </ol>
+  <ul>
+    <li><b>Updating:</b> replace a file in GitHub and commit; Vercel redeploys automatically. Customers' saved data is untouched because it lives in their browsers.</li>
+    <li><b>Selling:</b> share the deployed link (for example as the product on Payhip). Because each customer's data is local, you hold no customer data and need no database.</li>
+    <li><b>Security headers:</b> <code>vercel.json</code> adds standard headers and a content-security policy. If you later add outside scripts or analytics, extend the policy accordingly.</li>
+  </ul>
+  <div class="note"><b>Linking the manual</b>The app's footer includes a “User manual” link to <code>manual.html</code>, so keep both files in the same folder.</div>
+</section>
+
+<section class="ch" id="glossary">
+  <h2><span class="n">19</span>Glossary</h2>
+  <p class="lead">The ledger's vocabulary.</p>
+  <table>
+    <tr><th style="width:26%">Term</th><th>Meaning</th></tr>
+    <tr><td>Footprint</td><td>One daily entry. There are 90 per ledger.</td></tr>
+    <tr><td>Ledger</td><td>The full set of 90 footprints plus goals, vision board and profile.</td></tr>
+    <tr><td>Creed-to-Commerce™</td><td>The Balanced Middle Path Academy's framework: all commerce flows from, and stays accountable to, a creed.</td></tr>
+    <tr><td>Creed</td><td>The one-sentence principle your business answers to; set under My Ledger.</td></tr>
+    <tr><td>Lesson tuition</td><td>The cost you paid in a day — time, money, a mistake — recorded so the lesson is collected.</td></tr>
+    <tr><td>Financial Input Ledger</td><td>The two tables you complete in the Financial section: Ledger A (subscriptions) and Ledger B (daily hours, AI-assisted hours, deliverables, leads).</td></tr>
+    <tr><td>AI-assisted hours</td><td>The part of your working hours in which an AI tool did meaningful work with you.</td></tr>
+    <tr><td>Deliverable</td><td>A finished output you can hand over or publish.</td></tr>
+    <tr><td>Lead</td><td>A new prospect or enquiry.</td></tr>
+    <tr><td>AppROI Tracker</td><td>The companion tool that reads the CSV exported from the Financial section.</td></tr>
+    <tr><td>Run</td><td>A streak of consecutive logged footprints.</td></tr>
+    <tr><td>Logged</td><td>A footprint with any content in it.</td></tr>
+    <tr><td>Backup</td><td>A JSON file containing your full ledger, created from Settings.</td></tr>
+    <tr><td>Basmala</td><td>Bismillah Ar-Rahman Ar-Rahim — “In the name of Allah, the Most Gracious, the Most Merciful.”</td></tr>
+  </table>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div class="ar" lang="ar" style="font-size:22px;color:var(--brown)">بسم الله الرحمن الرحيم</div>
+  Journal Footprint Ledger — User Manual • © 2026 The Balanced Middle Path Academy, LLC. All rights reserved.<br>
+  Developed by Zaid Adib Ansari • Creed-to-Commerce™ • balancedmiddlepath.com<br>
+  For personal use by the purchaser. Not a substitute for professional financial, legal, or mental health advice.
+</footer>
+
+<script>
+(function(){
+  // highlight current chapter in the contents
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // simple search: hide chapters without matches, highlight matches
+  var q=document.getElementById('q');
+  var chapters=[].slice.call(document.querySelectorAll('section.ch'));
+  function clear(){
+    document.querySelectorAll('mark').forEach(function(m){m.replaceWith(document.createTextNode(m.textContent));});
+    document.body.normalize();
+  }
+  function mark(node,re){
+    if(node.nodeType===3){
+      if(re.test(node.nodeValue)){
+        re.lastIndex=0;
+        var span=document.createElement('span');
+        span.innerHTML=node.nodeValue.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}).replace(re,'<mark>$&</mark>');
+        node.replaceWith.apply(node,[].slice.call(span.childNodes));
+      }
+      re.lastIndex=0;
+    } else if(node.nodeType===1 && !/^(SCRIPT|STYLE|MARK|SUMMARY)$/.test(node.tagName)){
+      [].slice.call(node.childNodes).forEach(function(c){mark(c,re)});
+    }
+  }
+  q.addEventListener('input',function(){
+    clear();
+    var v=q.value.trim();
+    if(v.length<2){chapters.forEach(function(c){c.style.display='';});document.querySelectorAll('details').forEach(function(d){d.open=false;});return;}
+    var re=new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),hits=0;
+    chapters.forEach(function(c){
+      var has=new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(c.textContent);
+      c.style.display=has?'':'none';
+      if(has){hits++;mark(c,re);c.querySelectorAll('details').forEach(function(d){d.open=/<mark>/.test(d.innerHTML);});}
+    });
+  });
+})();
+</script>
+</body>
+</html>
